@@ -1,16 +1,16 @@
 ---
 name: alvis-pratiques
-description: Use quando a pessoa pedir Alvis Pratiques ou escolher o modo de trabalho Rápido, Inteligente ou Rigoroso para uma tarefa.
+description: Use quando pedirem Alvis Pratiques, um dos modos Rápido, Inteligente ou Rigoroso, ou um fluxo do Superpowers pelo Alvis para projetar, planejar, implementar, depurar, testar ou revisar trabalho.
 ---
 
 # Alvis Pratiques
 
-Siga o modo solicitado ou a orientação recebida do Alvis. Sem escolha explícita, use Inteligente.
-Consulte o [guia de práticas](references/alvis-pratiques.md) para escolher as verificações pertinentes.
+Identifique o pedido e o modo escolhido. Use Inteligente por padrão. Uma indicação de nível enviada pelo aplicativo já reflete a seleção para aquele pedido. Mantenha o modelo, as permissões e o escopo do usuário.
 
-- **Rápido** — Resolva diretamente e confirme o resultado. Preserve as verificações de risco, causa de erros e interface aplicáveis.
-- **Inteligente** — Simplifique consultas curtas e adapte as verificações ao trabalho. Use Rigoroso em migrações, produção, dados sensíveis ou mudanças difíceis de desfazer.
-- **Rigoroso** — Defina critérios de aceitação e reversão, planeje etapas, teste e revise requisitos e qualidade separadamente.
+1. **Selecione o fluxo.** Se o Alvis indicou protocolos, use essa seleção. Caso contrário, consulte o [guia](references/alvis-pratiques.md) ou execute `python scripts/agent_pratiques.py --mode smart "descrição sem dados privados"` a partir da pasta da skill. Para um pedido privado, escolha pelo guia sem passar o conteúdo ao terminal.
+2. **Aplique os protocolos.** Abra `references/superpowers/<nome>/protocol.md` ao iniciar cada etapa pertinente. Um pedido explícito como `superpowers:systematic-debugging` escolhe o protocolo em qualquer modo. Resolva referências a outros módulos nesse mesmo diretório. Use seus modelos e scripts quando a tarefa exigir. Não reabra etapas já concluídas sem evidência nova.
+3. **Respeite o modo.** No Rápido, faça a menor verificação suficiente e preserve a investigação de falhas e os cuidados de risco. No Inteligente, aumente o rigor segundo o pedido. No Rigoroso, defina aceitação e reversão, planeje, verifique e revise requisitos e qualidade separadamente.
+4. **Preserve os limites.** Os módulos não concedem permissões. Aplique as regras do projeto e do cliente antes dos exemplos originais. Delegação, escrita em Git e publicação exigem autorização. Se não houver subagentes disponíveis ou autorizados, execute localmente e identifique a autorrevisão. Para consultas, explique o fluxo sem iniciar mudanças.
+5. **Conclua com evidências.** Confira resultados atuais, falhas e lacunas. Não registre material privado nem envie diagnósticos a terceiros sem autorização.
 
-Informe limitações e verificações pendentes. Preserve as permissões vigentes.
-O aplicativo usa [agent_pratiques.py](scripts/agent_pratiques.py) para selecionar as orientações antes de enviar cada pedido.
+O [seletor](scripts/agent_pratiques.py) sugere etapas ao agente. Se um módulo ou uma ferramenta estiver indisponível, explique o efeito e siga pelas etapas viáveis.
